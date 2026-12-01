@@ -74,7 +74,7 @@ class AuditKhususController extends Controller
             ->first();
 
         // api CIF
-        $urlCif = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=".$cif;
+        $urlCif = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=".$cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [
@@ -104,7 +104,7 @@ class AuditKhususController extends Controller
         $data_api['data_wo'] = $loanWo;
 
         // api RMC dokumen
-        $urlDokumen = "http://76.13.20.176/apimobcol/rmc.php?cif=".$cif;
+        $urlDokumen = "http://mobcoll.nurinsani.co.id/apimobcol/rmc.php?cif=".$cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [

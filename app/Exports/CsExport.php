@@ -19,7 +19,7 @@ class CsExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        $url = 'http://mobcoll.nurinsani.co.id/apimobcol/data_report_mobcoll.php?function=cs';
+        $url = 'http://76.13.20.176/apimobcol/data_report_mobcoll.php?function=cs';
         
         if ($this->kode_branch) {
             $url .= '&unit=' . urlencode($this->kode_branch);

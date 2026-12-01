@@ -51,10 +51,10 @@ class InformasiAnggotaController extends Controller
             ->orderBy('order')
             ->get();
 
-        $title = 'QA System';
+        $title = 'QA Systems';
 
         //API Cif
-        $url = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
+        $url = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [
@@ -105,7 +105,7 @@ class InformasiAnggotaController extends Controller
         // dd($dataCif);
 
         //API Dokumenlain
-        $urlDokumen = "http://mobcoll.nurinsani.co.id/apimobcol/rmc.php?cif=" . $cif;
+        $urlDokumen = "http://76.13.20.176/apimobcol/rmc.php?cif=" . $cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [
@@ -144,7 +144,7 @@ class InformasiAnggotaController extends Controller
     public function printMutasi($cif)
     {
         // ambil semua data (TANPA pagination)
-        $urlMutasiPrint = "http://mobcoll.nurinsani.co.id/apimobcol/data.php?function=get_saldo_mutasi&cif=" . $cif;
+        $urlMutasiPrint = "http://76.13.20.176/apimobcol/data.php?function=get_saldo_mutasi&cif=" . $cif;
 
         $response = file_get_contents($urlMutasiPrint);
         $dataMutasiRaw = json_decode($response, true);
@@ -152,7 +152,7 @@ class InformasiAnggotaController extends Controller
         $mutasi = $dataMutasiRaw['data'] ?? [];
 
         // // ambil data CIF juga (biar header tetap ada)
-        $urlCifMutasi = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
+        $urlCifMutasi = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
         $responseCif = file_get_contents($urlCifMutasi);
         $dataCifRaw = json_decode($responseCif, true);
         $dataCif = $dataCifRaw['data'][0] ?? [];

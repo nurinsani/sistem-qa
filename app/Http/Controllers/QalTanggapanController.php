@@ -100,7 +100,7 @@ class QalTanggapanController extends Controller
         $tanggapan = Tanggapan::where('id_audit', $audit->id)->first();
 
         // api CIF
-        $urlCif = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
+        $urlCif = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [
@@ -130,7 +130,7 @@ class QalTanggapanController extends Controller
         $data_api['data_wo'] = $loanWo;
 
         // api RMC dokumen
-        $urlDokumen = "http://mobcoll.nurinsani.co.id/apimobcol/rmc.php?cif=" . $cif;
+        $urlDokumen = "http://76.13.20.176/apimobcol/rmc.php?cif=" . $cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [
@@ -233,7 +233,7 @@ class QalTanggapanController extends Controller
         $tanggapan = Tanggapan::where('id_audit', $audit->id)->first();
 
         // api CIF
-        $urlCif = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
+        $urlCif = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [
@@ -263,7 +263,7 @@ class QalTanggapanController extends Controller
         $data_api['data_wo'] = $loanWo;
 
         // api RMC dokumen
-        $urlDokumen = "http://mobcoll.nurinsani.co.id/apimobcol/rmc.php?cif=" . $cif;
+        $urlDokumen = "http://76.13.20.176/apimobcol/rmc.php?cif=" . $cif;
 
         $ch = curl_init();
         curl_setopt_array($ch, [

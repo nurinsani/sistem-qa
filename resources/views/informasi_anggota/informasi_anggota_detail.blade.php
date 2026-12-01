@@ -234,50 +234,37 @@
 
             <h5 class="mb-4">Dokumen Lain</h5>
 
+            @php
+                $dokumenList = [
+                    'ktp' => ['label' => 'KTP', 'title' => 'Dokumen KTP'],
+                    'penjamin' => ['label' => 'KTP Penjamin', 'title' => 'Dokumen KTP Penjamin'],
+                    'kk' => ['label' => 'Kartu Keluarga', 'title' => 'Dokumen Kartu Keluarga'],
+                    'usaha' => ['label' => 'Foto Usaha', 'title' => 'Dokumen Foto Usaha'],
+                ];
+            @endphp
+
             <div class="row g-4">
-
-
-                <!-- KTP -->
-                <div class="col-md-3">
-                    <div class="card h-30 text-center">
-                        <img src="{{ $linkRmc . $dataDokumen['ktp'] }}"
-                            class="img-fluid img-thumbnail doc-img preview-img"
-                            data-src="{{ $linkRmc . $dataDokumen['ktp'] }}" data-title="Dokumen KTP">
-                        <div class=" fw-semibold">KTP</div>
+                @foreach ($dokumenList as $key => $doc)
+                    <div class="col-md-3">
+                        <div class="card h-30 text-center">
+                            @if (!empty($dataDokumen[$key]))
+                                <img src="{{ $linkRmc . $dataDokumen[$key] }}"
+                                    class="img-fluid img-thumbnail doc-img preview-img"
+                                    data-src="{{ $linkRmc . $dataDokumen[$key] }}"
+                                    data-title="{{ $doc['title'] }}"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="no-image py-4" style="display:none;">
+                                    Gambar tidak ada
+                                </span>
+                            @else
+                                <span class="no-image py-4">
+                                    Gambar tidak ada
+                                </span>
+                            @endif
+                            <div class="fw-semibold">{{ $doc['label'] }}</div>
+                        </div>
                     </div>
-                </div>
-
-
-                <!-- KTP Penjamin -->
-                <div class="col-md-3">
-                    <div class="card h-30 text-center ">
-                        <img src="{{ $linkRmc . $dataDokumen['penjamin'] }}"
-                            class="img-fluid img-thumbnail doc-img preview-img"
-                            data-src="{{ $linkRmc . $dataDokumen['penjamin'] }}" data-title="Dokumen KTP">
-                        <div class=" fw-semibold">KTP Penjamin</div>
-                    </div>
-                </div>
-
-                <!-- Kartu Keluarga -->
-                <div class="col-md-3">
-                    <div class="card h-30 text-center">
-                        <img src="{{ $linkRmc . $dataDokumen['kk'] }}"
-                            class="img-fluid img-thumbnail doc-img preview-img"
-                            data-src="{{ $linkRmc . $dataDokumen['kk'] }}" data-title="Dokumen KTP">
-                        <div class=" fw-semibold">Kartu Keluarga</div>
-                    </div>
-                </div>
-
-                <!-- Foto Usaha -->
-                <div class="col-md-3">
-                    <div class="card h-30 text-center">
-                        <img src="{{ $linkRmc . $dataDokumen['usaha'] }}"
-                            class="img-fluid img-thumbnail doc-img preview-img"
-                            data-src="{{ $linkRmc . $dataDokumen['usaha'] }}" data-title="Dokumen KTP">
-                        <div class=" fw-semibold">Foto Usaha</div>
-                    </div>
-                </div>
-
+                @endforeach
             </div>
 
         </div>
@@ -290,10 +277,16 @@
         </div>
         <div class="card-body text-center">
             <i class="bi bi-file-earmark-pdf fs-1 text-danger"></i>
-            <a href="{{ $linkRmc . $dataDokumen['murabahah'] }}" target="_blank" class="btn btn-success"
-                data-bs-toggle="modal" data-bs-target="#akadModal" data-pdf="">
-                📄 Lihat Dokumen Akad
-            </a>
+            @if (!empty($dataDokumen['murabahah']))
+                <a href="{{ $linkRmc . $dataDokumen['murabahah'] }}" target="_blank" class="btn btn-success"
+                    data-bs-toggle="modal" data-bs-target="#akadModal" data-pdf="">
+                    📄 Lihat Dokumen Akad
+                </a>
+            @else
+                <button type="button" class="btn btn-secondary" disabled>
+                    📄 Dokumen Akad Tidak Ada
+                </button>
+            @endif
             <a href="{{ route('mutasi_anggota_print', request('cif')) }}" class="btn btn-primary"
                 data-bs-toggle="modal" data-bs-target="#akadModal" data-pdf="" target="_blank">
                 📄 Lihat Mutasi Anggota

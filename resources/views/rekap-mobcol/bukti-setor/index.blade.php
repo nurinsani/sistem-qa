@@ -244,7 +244,7 @@
                                 return '<span class="badge badge-secondary">Tidak ada gambar</span>';
                             }
 
-                            let imageUrl = 'http://76.13.20.176/apimobcol/uploads/' +
+                            let imageUrl = 'http://mobcoll.nurinsani.co.id/apimobcol/uploads/' +
                                 data;
                             return `
                                 <div class="d-inline-flex align-items-center justify-content-center">

@@ -14,7 +14,7 @@ class CsController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $url = 'http://76.13.20.176/apimobcol/data_report_mobcoll.php?function=cs';
+            $url = 'http://mobcoll.nurinsani.co.id/apimobcol/data_report_mobcoll.php?function=cs';
 
             if ($request->filled('kode_branch')) {
                 $url .= '&unit=' . urlencode($request->kode_branch);

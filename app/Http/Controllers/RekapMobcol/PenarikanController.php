@@ -14,7 +14,7 @@ class PenarikanController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $url = 'http://76.13.20.176/apimobcol/data_report_mobcoll.php?function=penarikan';
+            $url = 'http://mobcoll.nurinsani.co.id/apimobcol/data_report_mobcoll.php?function=penarikan';
             
             if ($request->filled('kode_branch')) {
                 $url .= '&unit=' . urlencode($request->kode_branch);

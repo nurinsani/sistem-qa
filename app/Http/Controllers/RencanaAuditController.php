@@ -496,7 +496,7 @@ class RencanaAuditController extends Controller
                 ->firstOrFail();
 
             // api CIF
-            $urlCif = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
+            $urlCif = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
 
             $ch = curl_init();
             curl_setopt_array($ch, [
@@ -517,7 +517,7 @@ class RencanaAuditController extends Controller
             $data_api = $data_api_raw['data'][0] ?? [];
 
             // api RMC dokumen
-            $urlDokumen = "http://mobcoll.nurinsani.co.id/apimobcol/rmc.php?cif=" . $cif;
+            $urlDokumen = "http://76.13.20.176/apimobcol/rmc.php?cif=" . $cif;
 
             $ch = curl_init();
             curl_setopt_array($ch, [
@@ -589,11 +589,11 @@ class RencanaAuditController extends Controller
 
     public function cetakMutasi($cif)
     {
-        $urlMutasi = "http://mobcoll.nurinsani.co.id/apimobcol/data.php?function=get_saldo_mutasi&cif=" . $cif;
+        $urlMutasi = "http://76.13.20.176/apimobcol/data.php?function=get_saldo_mutasi&cif=" . $cif;
         $response = Http::get($urlMutasi);
         $mutasi = json_decode($response->body())->data ?? [];
 
-        $urlSaldo = "http://mobcoll.nurinsani.co.id/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
+        $urlSaldo = "http://76.13.20.176/apimobcol/data-cif.php?function=get_saldo&cif=" . $cif;
         $responseSaldo = Http::get($urlSaldo);
         $saldo = json_decode($responseSaldo->body())->data[0] ?? [];
 
